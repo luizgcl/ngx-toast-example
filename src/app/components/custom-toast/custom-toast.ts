@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { ActiveToast, ToastrService } from 'ngx-toastr';
 
 @Component({
@@ -12,15 +12,22 @@ export class CustomToast {
   @Input() title = '';
   @Input() message = '';
 
-  constructor(private toastr: ToastrService) { }
+  @Output() accept = new EventEmitter<void>();
+  @Output() reject = new EventEmitter<void>();
 
-  onViewDetails() {
-    console.log('👉 Exibir detalhes da mensagem:', this.message);
+  onAccept() {
+    this.accept.emit();
+    this.close();
   }
 
-  onClose() {
+  onReject() {
+    this.reject.emit();
+    this.close();
+  }
+
+  private close() {
     if (this.toast) {
-      this.toast.toastRef.close()
+      this.toast.toastRef.close();
     }
   }
 }

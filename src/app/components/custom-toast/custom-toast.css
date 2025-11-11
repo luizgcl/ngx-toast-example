@@ -1,38 +1,38 @@
-.custom-toast {
+.confirm-toast {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
+  gap: 10px;
+  padding: 14px;
   color: #fff;
-  background-color: #323232;
+  background-color: #2e2e2e;
   border-radius: 8px;
-  min-width: 250px;
+  min-width: 260px;
 }
 
-.custom-toast .header {
-  font-size: 1rem;
+.confirm-toast .header {
   font-weight: 600;
+  font-size: 1rem;
 }
 
-.custom-toast .actions {
+.confirm-toast .actions {
   display: flex;
   gap: 8px;
+  justify-content: flex-end;
 }
 
-.custom-toast .actions .btn {
+.confirm-toast .btn {
   border: none;
   padding: 6px 12px;
   border-radius: 4px;
   cursor: pointer;
   font-size: 0.85rem;
+  color: #fff;
 }
 
-.custom-toast .actions .btn.btn-primary {
-  background-color: #1976d2;
-  color: white;
+.confirm-toast .btn-success {
+  background-color: #4caf50;
 }
 
-.custom-toast .actions .btn.btn-secondary {
-  background-color: #757575;
-  color: white;
+.confirm-toast .btn-danger {
+  background-color: #e53935;
 }

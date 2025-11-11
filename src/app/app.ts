@@ -1,7 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
-import { CustomToast } from './components/custom-toast/custom-toast';
+import { ToastService } from './services/toast-service';
+import { confetti } from '@tsparticles/confetti';
 
 @Component({
   selector: 'app-root',
@@ -11,23 +10,48 @@ import { CustomToast } from './components/custom-toast/custom-toast';
 })
 export class App {
   protected readonly title = signal('test-toastr');
-  protected readonly toastService = inject(ToastrService);
+  protected readonly toastService = inject(ToastService);
 
   onToast() {
-    const title = 'Sucesso';
-    const message = 'Show de bola! é isso aí';
+    this.toastService
+      .toast('Excluir item', 'Deseja realmente excluir este registro?')
+      .onAccept(this.accept)
+      .onReject(this.reject);
+  }
 
-    const toastRef = this.toastService.show(message, title, {
-      toastComponent: CustomToast,
-      closeButton: false,
-      enableHtml: true,
-      positionClass: 'toast-bottom-right',
-      tapToDismiss: false,
-    })
-    const instance = toastRef.toastRef.componentInstance as CustomToast;
+  accept() {
+    confetti({
+      particleCount: 100,
+      spread: 70,
+      origin: { y: 0.6 },
+    });
+  }
 
-    instance.toast = toastRef;
-    instance.title = title;
-    instance.message = message;
+  reject() {
+    const defaults = {
+      spread: 360,
+      ticks: 100,
+      gravity: 0,
+      decay: 0.94,
+      startVelocity: 30,
+    };
+
+    function shoot() {
+      confetti({
+        ...defaults,
+        particleCount: 20,
+        scalar: 2.5,
+        shapes: ["emoji"],
+        shapeOptions: {
+          emoji: {
+            value: ["⚠️", "⛔"],
+          },
+        },
+      });
+    }
+
+    setTimeout(shoot, 0);
+    setTimeout(shoot, 100);
+    setTimeout(shoot, 200);
   }
 }
